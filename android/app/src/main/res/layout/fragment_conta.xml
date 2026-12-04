@@ -70,7 +70,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textSize="15sp"
-                tools:text="dfpds2005@gmail.com" />
+                tools:text="diogo@example.com" />
 
             <TextView
                 android:id="@+id/texto_papel"
