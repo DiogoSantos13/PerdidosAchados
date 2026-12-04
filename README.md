@@ -41,6 +41,9 @@ todos os textos em `res/values/strings.xml`, em português.
 
 ## Onde está cada requisito da avaliação
 
+No código, cada um destes pontos está marcado com um comentário `// REQUISITO (...)`:
+no Android Studio, **Ctrl+Shift+F** e pesquisar `REQUISITO` mostra-os todos.
+
 | Requisito | Onde está |
 |---|---|
 | Hardware: câmara | `FormularioObjetoActivity` + `FotoHelper` (`TakePicture` e `FileProvider`; galeria como alternativa) |

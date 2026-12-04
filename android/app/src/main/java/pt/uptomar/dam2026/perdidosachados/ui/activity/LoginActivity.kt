@@ -19,6 +19,7 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
+// REQUISITO (autenticação): login na API; o token fica no SessionManager
 /**
  * Ecrã de início de sessão.
  *

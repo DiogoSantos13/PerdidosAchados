@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import pt.uptomar.dam2026.perdidosachados.R
 
+// REQUISITO (ecrã Sobre): curso, UC, ano letivo, autores e bibliotecas
 /**
  * Separador "Sobre", acessível a partir do ecrã inicial.
  *

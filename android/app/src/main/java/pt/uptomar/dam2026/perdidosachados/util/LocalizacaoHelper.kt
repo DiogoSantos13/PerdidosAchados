@@ -12,6 +12,7 @@ import android.os.Handler
 import android.os.Looper
 import androidx.core.content.ContextCompat
 
+// REQUISITO (hardware: GPS): obter a posição com o LocationManager
 /**
  * Obtém a localização atual do dispositivo através do GPS (e da rede, se disponível).
  *

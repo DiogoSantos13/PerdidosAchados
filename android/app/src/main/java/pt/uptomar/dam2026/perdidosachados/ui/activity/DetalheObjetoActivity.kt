@@ -149,6 +149,7 @@ class DetalheObjetoActivity : AppCompatActivity() {
                 if (!eDono && !objeto.contacto.isNullOrBlank()) View.VISIBLE else View.GONE
         }
 
+        // REQUISITO (controlo de acesso): só o dono ou o admin veem editar/eliminar (a API também verifica: 403)
         // gestão: só para o dono do objeto e para o administrador
         val podeGerir = eDono || sessao.eAdmin()
         binding.zonaGestao.visibility = if (podeGerir) View.VISIBLE else View.GONE
@@ -275,6 +276,7 @@ class DetalheObjetoActivity : AppCompatActivity() {
         })
     }
 
+    // REQUISITO (confirmação ao eliminar): diálogo antes do DELETE
     /** Pede confirmação antes de eliminar: a operação não pode ser desfeita. */
     private fun confirmarEliminar() {
         AlertDialog.Builder(this)

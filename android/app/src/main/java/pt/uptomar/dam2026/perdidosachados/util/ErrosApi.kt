@@ -7,6 +7,7 @@ import pt.uptomar.dam2026.perdidosachados.model.ErroAPI
 import retrofit2.Response
 import java.io.IOException
 
+// REQUISITO (mensagens de erro): erros da API e da rede em português
 /**
  * Transforma os erros da API e da rede em mensagens claras, em português,
  * para mostrar ao utilizador.

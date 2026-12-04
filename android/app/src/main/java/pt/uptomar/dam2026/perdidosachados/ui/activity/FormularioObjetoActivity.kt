@@ -115,6 +115,7 @@ class FormularioObjetoActivity : AppCompatActivity() {
         }
     }
 
+    // REQUISITO (hardware: câmara): tirar a fotografia com TakePicture + FileProvider; ver também abrirCamara() e FotoHelper
     // fotografia tirada com a câmara (true = o utilizador confirmou a foto)
     private val tirarFoto = registerForActivityResult(
         ActivityResultContracts.TakePicture()
@@ -448,6 +449,7 @@ class FormularioObjetoActivity : AppCompatActivity() {
     // Validação e envio para a API
     // ------------------------------------------------------------------
 
+    // REQUISITO (validação na inserção e na edição): o mesmo validar() serve para criar e para editar; a API volta a validar
     /**
      * Valida os dados introduzidos. Os erros são mostrados junto de cada campo.
      * Devolve true se estiver tudo correto.
@@ -558,6 +560,7 @@ class FormularioObjetoActivity : AppCompatActivity() {
     // Interface
     // ------------------------------------------------------------------
 
+    // REQUISITO (confirmação): pedir confirmação antes de sair sem guardar
     /**
      * Se o utilizador tentar sair com alterações por guardar, pede confirmação,
      * para não se perder por engano o que já foi preenchido.

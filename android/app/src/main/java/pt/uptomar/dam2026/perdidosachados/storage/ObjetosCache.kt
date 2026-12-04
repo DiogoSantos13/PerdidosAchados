@@ -6,6 +6,7 @@ import com.google.gson.reflect.TypeToken
 import pt.uptomar.dam2026.perdidosachados.model.Objeto
 import java.io.File
 
+// REQUISITO (dados locais: Internal Storage): última lista, para consultar sem Internet
 /**
  * Guarda no armazenamento interno (Internal Storage) a última lista de objetos
  * recebida da API, em formato JSON.

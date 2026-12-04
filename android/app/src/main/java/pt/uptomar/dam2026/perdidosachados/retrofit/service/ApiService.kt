@@ -16,6 +16,7 @@ import retrofit2.http.PUT
 import retrofit2.http.Path
 import retrofit2.http.Query
 
+// REQUISITO (API REST, sem Firebase): todos os pedidos à API estão nesta interface
 /**
  * Interface onde se indicam os endpoints da API REST.
  *

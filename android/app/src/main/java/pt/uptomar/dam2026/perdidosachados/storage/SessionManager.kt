@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import pt.uptomar.dam2026.perdidosachados.model.Utilizador
 
+// REQUISITO (dados locais: Shared Preferences): sessão e token do utilizador
 /**
  * Guarda localmente a sessão do utilizador (token e dados da conta),
  * usando Shared Preferences.

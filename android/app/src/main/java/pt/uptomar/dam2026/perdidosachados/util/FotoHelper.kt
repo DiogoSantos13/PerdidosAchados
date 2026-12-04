@@ -23,6 +23,7 @@ object FotoHelper {
     /** Qualidade da compressão JPEG (0 a 100). */
     private const val QUALIDADE_JPEG = 75
 
+    // REQUISITO (dados locais: Cache): as fotografias da câmara ficam em cacheDir/fotos
     /**
      * Cria um ficheiro vazio na cache da app e devolve o respetivo Uri, para ser
      * entregue à app da câmara. A pasta "fotos" está declarada em res/xml/file_paths.xml.

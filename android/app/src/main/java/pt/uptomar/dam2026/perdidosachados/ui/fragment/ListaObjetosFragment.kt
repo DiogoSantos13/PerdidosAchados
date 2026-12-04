@@ -295,6 +295,7 @@ class ListaObjetosFragment : Fragment() {
         val localizacao = minhaLocalizacao
 
         var lista = objetos
+        // REQUISITO (hardware: GPS): "Perto de mim" ordena a lista pela distância ao utilizador
         if (binding.chipPerto.isChecked && localizacao != null) {
             // os objetos sem coordenadas ficam no fim da lista
             lista = objetos.sortedBy { objeto ->
