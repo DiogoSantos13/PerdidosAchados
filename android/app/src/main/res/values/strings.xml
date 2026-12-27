@@ -146,8 +146,8 @@
     <string name="sobre_ano_letivo">Ano letivo: 2026/2027</string>
     <string name="sobre_titulo_autores">Autores</string>
 
-    <!-- Autores do trabalho. Fotografias: trocar res/drawable/autor1.xml e autor2.xml
-         por autor1.jpg e autor2.jpg (mesmo nome, sem a extensão no código) -->
+    <!-- Autores do trabalho. Fotografias em res/drawable/autor1.jpg (Diogo) e autor2.jpg (Gabriel),
+         usadas no layout como @drawable/autor1 e @drawable/autor2 -->
     <string name="autor1_nome">Diogo Santos</string>
     <string name="autor1_numero">Aluno n.º 27223</string>
     <string name="autor2_nome">Gabriel Vital</string>
