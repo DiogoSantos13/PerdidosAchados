@@ -54,13 +54,13 @@ class RetrofitInitializer {
             .writeTimeout(60, TimeUnit.SECONDS)
             .build()
 
-        private val retrofit: Retrofit = Retrofit.Builder()
+        private val retrofit: Retrofit = Retrofit.Builder()  // configuração do Retrofit (endereço, cliente HTTP e conversor JSON)
             .baseUrl(BASE_URL)
             .client(clienteHttp)
             .addConverterFactory(GsonConverterFactory.create(gson))
             .build()
 
-        private val servico: ApiService = retrofit.create(ApiService::class.java)
+        private val servico: ApiService = retrofit.create(ApiService::class.java)  // implementação da ApiService gerada pelo Retrofit
     }
 
     /** Devolve o serviço com os endpoints da API. */

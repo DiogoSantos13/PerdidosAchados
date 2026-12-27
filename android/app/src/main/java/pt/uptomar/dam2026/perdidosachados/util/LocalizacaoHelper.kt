@@ -28,7 +28,7 @@ import androidx.core.content.ContextCompat
  */
 class LocalizacaoHelper(
     context: Context,
-    private val aoObter: (Location?) -> Unit
+    private val aoObter: (Location?) -> Unit  // função chamada com a posição (ou null)
 ) : LocationListener {
 
     /** Constantes do pedido de localização. */
@@ -63,7 +63,7 @@ class LocalizacaoHelper(
 
     /** Fornecedores de localização (GPS e rede) que estão ligados no dispositivo. */
     private fun fornecedoresAtivos(): List<String> {
-        val ativos = ArrayList<String>()
+        val ativos = ArrayList<String>()  // fornecedores ligados (GPS, rede)
         for (fornecedor in listOf(LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER)) {
             try {
                 if (locationManager.isProviderEnabled(fornecedor)) ativos.add(fornecedor)
@@ -83,7 +83,7 @@ class LocalizacaoHelper(
      */
     @SuppressLint("MissingPermission")
     fun pedirLocalizacao() {
-        val fornecedores = fornecedoresAtivos()
+        val fornecedores = fornecedoresAtivos()  // fornecedores disponíveis agora
         if (!temPermissao() || fornecedores.isEmpty()) {
             aoObter(null)
             return
@@ -107,7 +107,7 @@ class LocalizacaoHelper(
     @SuppressLint("MissingPermission")
     fun ultimaLocalizacaoConhecida(): Location? {
         if (!temPermissao()) return null
-        var melhor: Location? = null
+        var melhor: Location? = null  // posição mais recente encontrada
         for (fornecedor in fornecedoresAtivos()) {
             try {
                 val localizacao = locationManager.getLastKnownLocation(fornecedor)

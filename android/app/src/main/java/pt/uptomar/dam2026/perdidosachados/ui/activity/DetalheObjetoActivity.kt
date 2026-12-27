@@ -119,7 +119,7 @@ class DetalheObjetoActivity : AppCompatActivity() {
             binding.textoTipo.setText(R.string.tipo_perdido)
             binding.textoTipo.setTextColor(ContextCompat.getColor(this, R.color.perdido))
         }
-        val resolvido = objeto.estado == Objeto.ESTADO_RESOLVIDO
+        val resolvido = objeto.estado == Objeto.ESTADO_RESOLVIDO  // true se o objeto já foi marcado como resolvido
         binding.textoEstado.visibility = if (resolvido) View.VISIBLE else View.GONE
 
         binding.textoTitulo.text = objeto.titulo
@@ -139,7 +139,7 @@ class DetalheObjetoActivity : AppCompatActivity() {
 
         // contacto: só com sessão iniciada, e não faz sentido contactar-se a si próprio
         val utilizador = sessao.utilizador()
-        val eDono = utilizador != null && utilizador.id == objeto.utilizadorId
+        val eDono = utilizador != null && utilizador.id == objeto.utilizadorId  // o utilizador com sessão é quem publicou o objeto?
         if (utilizador == null) {
             binding.botaoContactar.visibility = View.GONE
             binding.textoContactoAviso.visibility = View.VISIBLE
@@ -165,8 +165,8 @@ class DetalheObjetoActivity : AppCompatActivity() {
      */
     private fun mostrarDistancia() {
         binding.textoDistancia.visibility = View.GONE
-        val localizacao = LocalizacaoHelper(this) { }.ultimaLocalizacaoConhecida() ?: return
-        val metros = distanciaEmMetros(localizacao, objeto) ?: return
+        val localizacao = LocalizacaoHelper(this) { }.ultimaLocalizacaoConhecida() ?: return  // última posição conhecida (sem esperar pelo GPS)
+        val metros = distanciaEmMetros(localizacao, objeto) ?: return  // distância até ao objeto; sai se não houver coordenadas
         binding.textoDistancia.text = getString(
             R.string.detalhe_distancia, Formatacao.distancia(metros)
         )
@@ -179,10 +179,10 @@ class DetalheObjetoActivity : AppCompatActivity() {
 
     /** Abre a app de mapas do dispositivo no local do objeto. */
     private fun abrirMapa() {
-        val latitude = objeto.latitude ?: return
-        val longitude = objeto.longitude ?: return
-        val etiqueta = Uri.encode(objeto.titulo ?: "")
-        val uri = Uri.parse("geo:$latitude,$longitude?q=$latitude,$longitude($etiqueta)")
+        val latitude = objeto.latitude ?: return  // sem coordenadas não há mapa
+        val longitude = objeto.longitude ?: return  // sem coordenadas não há mapa
+        val etiqueta = Uri.encode(objeto.titulo ?: "")  // título do objeto preparado para ir no endereço
+        val uri = Uri.parse("geo:$latitude,$longitude?q=$latitude,$longitude($etiqueta)")  // endereço geo: que as apps de mapas sabem abrir
         try {
             startActivity(Intent(Intent.ACTION_VIEW, uri))
         } catch (e: Exception) {
@@ -192,8 +192,8 @@ class DetalheObjetoActivity : AppCompatActivity() {
 
     /** Abre a app de e-mail com uma mensagem para o autor da publicação. */
     private fun contactarAutor() {
-        val contacto = objeto.contacto ?: return
-        val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$contacto"))
+        val contacto = objeto.contacto ?: return  // só existe com sessão iniciada
+        val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$contacto"))  // abre a app de e-mail com o destinatário preenchido
         intent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.email_assunto, objeto.titulo))
         try {
             startActivity(intent)
@@ -211,7 +211,7 @@ class DetalheObjetoActivity : AppCompatActivity() {
 
     /** Vai buscar à API a versão atual do objeto. */
     private fun atualizarDaApi() {
-        val pedido = RetrofitInitializer().apiService()
+        val pedido = RetrofitInitializer().apiService()  // pedido GET do objeto à API
             .obterObjeto(objeto.id, sessao.cabecalhoAutorizacao())
         pedido.enqueue(object : Callback<Objeto> {
             /** Resposta da API: mostra o objeto atualizado ou, se já não existir (404), avisa e fecha o ecrã. */
@@ -240,7 +240,7 @@ class DetalheObjetoActivity : AppCompatActivity() {
 
     /** Marca o objeto como resolvido (entregue ao dono) ou volta a pô-lo ativo. */
     private fun alternarEstado() {
-        val novoEstado = if (objeto.estado == Objeto.ESTADO_RESOLVIDO) {
+        val novoEstado = if (objeto.estado == Objeto.ESTADO_RESOLVIDO) {  // alterna entre ativo e resolvido
             Objeto.ESTADO_ATIVO
         } else {
             Objeto.ESTADO_RESOLVIDO
@@ -290,7 +290,7 @@ class DetalheObjetoActivity : AppCompatActivity() {
     /** Elimina o objeto na API e fecha o ecrã. */
     private fun eliminar() {
         mostrarProgresso(true)
-        val pedido = RetrofitInitializer().apiService()
+        val pedido = RetrofitInitializer().apiService()  // pedido DELETE à API
             .eliminarObjeto(objeto.id, sessao.cabecalhoAutorizacao())
         pedido.enqueue(object : Callback<APIResult> {
             /** Resposta da API: se foi eliminado, avisa e fecha o ecrã; caso contrário mostra o erro. */

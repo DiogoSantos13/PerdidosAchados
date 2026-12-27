@@ -70,7 +70,7 @@ class ContaFragment : Fragment() {
 
     /** Mostra a zona adequada, consoante exista ou não sessão iniciada. */
     private fun mostrarEstadoDaSessao() {
-        val utilizador = sessao.utilizador()
+        val utilizador = sessao.utilizador()  // utilizador com sessão (null se não houver)
         if (utilizador == null) {
             binding.zonaSemSessao.visibility = View.VISIBLE
             binding.zonaComSessao.visibility = View.GONE

@@ -57,16 +57,16 @@ class FormularioObjetoActivity : AppCompatActivity() {
 
         // limites de tamanho dos campos (iguais aos validados pela API)
         private const val TITULO_MINIMO = 3
-        private const val DESCRICAO_MINIMO = 10
-        private const val LOCAL_MINIMO = 3
+        private const val DESCRICAO_MINIMO = 10  // mínimo de caracteres da descrição
+        private const val LOCAL_MINIMO = 3  // mínimo de caracteres do local
 
         // chaves para guardar o estado quando o ecrã é recriado (ex.: rotação)
         private const val ESTADO_URI_CAMARA = "uriCamara"
-        private const val ESTADO_URI_FOTO = "uriFoto"
-        private const val ESTADO_LATITUDE = "latitude"
-        private const val ESTADO_LONGITUDE = "longitude"
-        private const val ESTADO_DATA = "data"
-        private const val ESTADO_ALTERADO = "alterado"
+        private const val ESTADO_URI_FOTO = "uriFoto"  // chave: endereço da foto escolhida
+        private const val ESTADO_LATITUDE = "latitude"  // chave: latitude obtida
+        private const val ESTADO_LONGITUDE = "longitude"  // chave: longitude obtida
+        private const val ESTADO_DATA = "data"  // chave: data escolhida
+        private const val ESTADO_ALTERADO = "alterado"  // chave: houve alterações por guardar?
     }
 
     /** Acesso às views do layout activity_formulario_objeto (View Binding). */
@@ -120,7 +120,7 @@ class FormularioObjetoActivity : AppCompatActivity() {
     private val tirarFoto = registerForActivityResult(
         ActivityResultContracts.TakePicture()
     ) { sucesso ->
-        val uri = uriCamara
+        val uri = uriCamara  // ficheiro onde a câmara gravou a foto
         if (sucesso && uri != null) {
             usarFoto(uri)
         }
@@ -173,7 +173,7 @@ class FormularioObjetoActivity : AppCompatActivity() {
 
         // lista de categorias (definida em strings.xml)
         val categorias = resources.getStringArray(R.array.categorias)
-        val adaptadorCategorias =
+        val adaptadorCategorias =  // lista de categorias para o campo de escolha
             ArrayAdapter(this, android.R.layout.simple_spinner_item, categorias)
         adaptadorCategorias.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         binding.spinnerCategoria.adapter = adaptadorCategorias
@@ -187,7 +187,7 @@ class FormularioObjetoActivity : AppCompatActivity() {
                 null
             }
         }
-        val objeto = objetoAEditar
+        val objeto = objetoAEditar  // objeto recebido no Intent (null = criar novo)
         if (objeto != null) {
             binding.toolbar.setTitle(R.string.formulario_titulo_editar)
             // só se preenche a partir do objeto na primeira vez; depois de uma
@@ -220,7 +220,7 @@ class FormularioObjetoActivity : AppCompatActivity() {
         binding.editDescricao.setText(objeto.descricao)
         binding.editLocal.setText(objeto.local)
 
-        val posicao = categorias.indexOf(objeto.categoria)
+        val posicao = categorias.indexOf(objeto.categoria)  // posição da categoria do objeto na lista
         if (posicao >= 0) {
             binding.spinnerCategoria.setSelection(posicao)
         }
@@ -264,8 +264,8 @@ class FormularioObjetoActivity : AppCompatActivity() {
         outState.putString(ESTADO_URI_FOTO, uriFoto?.toString())
         outState.putLong(ESTADO_DATA, dataOcorrencia.timeInMillis)
         outState.putBoolean(ESTADO_ALTERADO, alterado)
-        val lat = latitude
-        val lon = longitude
+        val lat = latitude  // latitude atual (pode ser null)
+        val lon = longitude  // longitude atual (pode ser null)
         if (lat != null && lon != null) {
             outState.putDouble(ESTADO_LATITUDE, lat)
             outState.putDouble(ESTADO_LONGITUDE, lon)
@@ -284,7 +284,7 @@ class FormularioObjetoActivity : AppCompatActivity() {
             latitude = null
             longitude = null
         }
-        val foto = estado.getString(ESTADO_URI_FOTO)
+        val foto = estado.getString(ESTADO_URI_FOTO)  // foto escolhida antes de o ecrã ser recriado (ex.: rodar)
         if (foto != null) {
             usarFoto(Uri.parse(foto))
         }
@@ -317,7 +317,7 @@ class FormularioObjetoActivity : AppCompatActivity() {
 
     /** Abre o calendário. Não deixa escolher datas no futuro. */
     private fun escolherData() {
-        val dialogo = DatePickerDialog(
+        val dialogo = DatePickerDialog(  // calendário para escolher a data
             this,
             { _, ano, mes, dia ->
                 dataOcorrencia.set(ano, mes, dia)
@@ -338,7 +338,7 @@ class FormularioObjetoActivity : AppCompatActivity() {
 
     /** Confirma a permissão da câmara (pedindo-a se for preciso) e abre a câmara. */
     private fun pedirCamara() {
-        val concedida = ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) ==
+        val concedida = ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) ==  // a permissão da câmara já foi dada?
             PackageManager.PERMISSION_GRANTED
         if (concedida) {
             abrirCamara()
@@ -430,8 +430,8 @@ class FormularioObjetoActivity : AppCompatActivity() {
 
     /** Mostra as coordenadas registadas, ou a indicação de que não há posição. */
     private fun mostrarCoordenadas() {
-        val lat = latitude
-        val lon = longitude
+        val lat = latitude  // latitude atual (pode ser null)
+        val lon = longitude  // longitude atual (pode ser null)
         if (lat != null && lon != null) {
             binding.textoGps.text = getString(
                 R.string.gps_posicao,
@@ -455,7 +455,7 @@ class FormularioObjetoActivity : AppCompatActivity() {
      * Devolve true se estiver tudo correto.
      */
     private fun validar(titulo: String, descricao: String, local: String): Boolean {
-        var valido = true
+        var valido = true  // passa a false ao primeiro campo inválido
 
         if (titulo.length < TITULO_MINIMO) {
             binding.campoTitulo.error = getString(R.string.erro_texto_curto, TITULO_MINIMO)
@@ -493,15 +493,15 @@ class FormularioObjetoActivity : AppCompatActivity() {
 
     /** Valida e envia o objeto para a API (POST se for novo, PUT se for edição). */
     private fun guardar() {
-        val titulo = binding.editTitulo.text.toString().trim()
-        val descricao = binding.editDescricao.text.toString().trim()
-        val local = binding.editLocal.text.toString().trim()
+        val titulo = binding.editTitulo.text.toString().trim()  // campos lidos sem espaços nas pontas
+        val descricao = binding.editDescricao.text.toString().trim()  // descrição sem espaços nas pontas
+        val local = binding.editLocal.text.toString().trim()  // local sem espaços nas pontas
         if (!validar(titulo, descricao, local)) return
 
-        val tipo = if (binding.radioAchado.isChecked) Objeto.TIPO_ACHADO else Objeto.TIPO_PERDIDO
-        val semCoordenadas = latitude == null || longitude == null
+        val tipo = if (binding.radioAchado.isChecked) Objeto.TIPO_ACHADO else Objeto.TIPO_PERDIDO  // tipo escolhido no botão de opção
+        val semCoordenadas = latitude == null || longitude == null  // o objeto vai sem localização?
 
-        val dados = ObjetoRequest(
+        val dados = ObjetoRequest(  // dados a enviar à API (corpo JSON)
             tipo = tipo,
             titulo = titulo,
             descricao = descricao,
@@ -515,10 +515,10 @@ class FormularioObjetoActivity : AppCompatActivity() {
             removerLocalizacao = if (semCoordenadas) true else null
         )
 
-        val api = RetrofitInitializer().apiService()
-        val token = sessao.cabecalhoAutorizacao()
-        val objeto = objetoAEditar
-        val pedido = if (objeto == null) {
+        val api = RetrofitInitializer().apiService()  // serviço Retrofit
+        val token = sessao.cabecalhoAutorizacao()  // "Bearer <token>" da sessão
+        val objeto = objetoAEditar  // null = criar; caso contrário = editar
+        val pedido = if (objeto == null) {  // POST para criar ou PUT para editar
             api.criarObjeto(token, dados)
         } else {
             api.alterarObjeto(objeto.id, token, dados)
@@ -587,10 +587,10 @@ class FormularioObjetoActivity : AppCompatActivity() {
     private fun haAlteracoesPorGuardar(): Boolean {
         if (alterado) return true   // fotografia, data ou posição GPS
 
-        val titulo = binding.editTitulo.text.toString().trim()
-        val descricao = binding.editDescricao.text.toString().trim()
-        val local = binding.editLocal.text.toString().trim()
-        val objeto = objetoAEditar
+        val titulo = binding.editTitulo.text.toString().trim()  // título atual do formulário
+        val descricao = binding.editDescricao.text.toString().trim()  // descrição atual do formulário
+        val local = binding.editLocal.text.toString().trim()  // local atual do formulário
+        val objeto = objetoAEditar  // objeto em edição (null = novo)
 
         return if (objeto == null) {
             // objeto novo: basta já ter sido escrito algum texto

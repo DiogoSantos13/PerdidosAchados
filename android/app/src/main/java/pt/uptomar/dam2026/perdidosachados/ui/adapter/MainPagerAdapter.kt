@@ -15,11 +15,11 @@ class MainPagerAdapter(fragmentActivity: FragmentActivity) :
 
     /** Posição de cada separador no ViewPager2 e número total de separadores. */
     companion object {
-        const val PAGINA_OBJETOS = 0
-        const val PAGINA_MEUS = 1
-        const val PAGINA_CONTA = 2
-        const val PAGINA_SOBRE = 3
-        private const val TOTAL_PAGINAS = 4
+        const val PAGINA_OBJETOS = 0  // separador Objetos
+        const val PAGINA_MEUS = 1  // separador Os meus
+        const val PAGINA_CONTA = 2  // separador Conta
+        const val PAGINA_SOBRE = 3  // separador Sobre
+        private const val TOTAL_PAGINAS = 4  // número de separadores
     }
 
     /** Cria o fragmento de cada separador, de acordo com a posição. */

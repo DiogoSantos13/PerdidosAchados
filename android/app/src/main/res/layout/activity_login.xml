@@ -9,6 +9,7 @@
     android:orientation="vertical"
     tools:context=".ui.activity.LoginActivity">
 
+    <!-- Barra de cima com o título e a seta para voltar -->
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
@@ -27,6 +28,7 @@
             android:orientation="vertical"
             android:padding="24dp">
 
+            <!-- Campo do e-mail (o erro de validação aparece por baixo) -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/campo_email"
                 android:layout_width="match_parent"
@@ -40,6 +42,7 @@
                     android:inputType="textEmailAddress" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <!-- Campo da palavra-passe, com botão para a mostrar/esconder -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/campo_password"
                 android:layout_width="match_parent"
@@ -55,6 +58,7 @@
                     android:inputType="textPassword" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <!-- Envia o login à API -->
             <Button
                 android:id="@+id/botao_entrar"
                 android:layout_width="match_parent"
@@ -62,6 +66,7 @@
                 android:layout_marginTop="24dp"
                 android:text="@string/entrar" />
 
+            <!-- Indicador de "a carregar", visível só durante o pedido -->
             <ProgressBar
                 android:id="@+id/progresso"
                 android:layout_width="wrap_content"
@@ -70,6 +75,7 @@
                 android:layout_marginTop="12dp"
                 android:visibility="gone" />
 
+            <!-- Abre o ecrã de criação de conta -->
             <Button
                 android:id="@+id/botao_registar"
                 style="@style/Widget.Material3.Button.TextButton"

@@ -29,7 +29,7 @@ object Formatacao {
 
     /** Converte uma data no formato da API num Calendar (hoje, se a data for inválida). */
     fun dataDaApi(dataApi: String?): Calendar {
-        val calendario = Calendar.getInstance()
+        val calendario = Calendar.getInstance()  // hoje (fica assim se a data da API for inválida)
         try {
             val data = SimpleDateFormat(FORMATO_API, Locale.US).parse(dataApi ?: "")
             if (data != null) calendario.time = data

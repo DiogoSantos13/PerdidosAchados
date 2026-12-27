@@ -17,6 +17,7 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal">
 
+        <!-- Fotografia do objeto (carregada pelo Glide; imagem provisória se não houver) -->
         <ImageView
             android:id="@+id/item_imagem"
             android:layout_width="96dp"
@@ -38,6 +39,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
+                <!-- Etiqueta "Perdido" (vermelho) ou "Achado" (verde) -->
                 <TextView
                     android:id="@+id/item_tipo"
                     android:layout_width="wrap_content"
@@ -48,6 +50,7 @@
                     tools:text="Perdido"
                     tools:textColor="@color/perdido" />
 
+                <!-- Etiqueta "Resolvido", só visível quando o objeto já foi devolvido -->
                 <TextView
                     android:id="@+id/item_estado"
                     android:layout_width="wrap_content"
@@ -60,6 +63,7 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
+            <!-- Título do objeto -->
             <TextView
                 android:id="@+id/item_titulo"
                 android:layout_width="match_parent"
@@ -70,6 +74,7 @@
                 android:textStyle="bold"
                 tools:text="Carteira castanha em pele" />
 
+            <!-- Local onde foi perdido/achado (e distância, se houver GPS) -->
             <TextView
                 android:id="@+id/item_local"
                 android:layout_width="match_parent"
@@ -79,6 +84,7 @@
                 android:textSize="14sp"
                 tools:text="Cantina" />
 
+            <!-- Data em que foi perdido/achado -->
             <TextView
                 android:id="@+id/item_data"
                 android:layout_width="match_parent"

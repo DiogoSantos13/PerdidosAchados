@@ -15,13 +15,13 @@ class SessionManager(context: Context) {
 
     /** Nome do ficheiro de preferências e chaves usadas para guardar cada dado da sessão. */
     companion object {
-        private const val FICHEIRO = "sessao"
-        private const val CHAVE_TOKEN = "token"
-        private const val CHAVE_ID = "id"
-        private const val CHAVE_NOME = "nome"
-        private const val CHAVE_EMAIL = "email"
-        private const val CHAVE_PAPEL = "papel"
-        const val PAPEL_ADMIN = "admin"
+        private const val FICHEIRO = "sessao"  // nome do ficheiro de preferências
+        private const val CHAVE_TOKEN = "token"  // chave onde fica o token (JWT)
+        private const val CHAVE_ID = "id"  // chave do id do utilizador
+        private const val CHAVE_NOME = "nome"  // chave do nome
+        private const val CHAVE_EMAIL = "email"  // chave do e-mail
+        private const val CHAVE_PAPEL = "papel"  // chave do papel (utilizador/admin)
+        const val PAPEL_ADMIN = "admin"  // valor do papel do administrador
     }
 
     /** Ficheiro de SharedPreferences privado desta app, onde a sessão fica guardada. */
@@ -30,7 +30,7 @@ class SessionManager(context: Context) {
 
     /** Guarda a sessão depois de um login ou registo com sucesso. */
     fun guardarSessao(token: String, utilizador: Utilizador) {
-        val editor = preferencias.edit()
+        val editor = preferencias.edit()  // editor para alterar as preferências
         editor.putString(CHAVE_TOKEN, token)
         editor.putInt(CHAVE_ID, utilizador.id)
         editor.putString(CHAVE_NOME, utilizador.nome)
@@ -66,7 +66,7 @@ class SessionManager(context: Context) {
      * ou null se não houver sessão (nesse caso o cabeçalho não é enviado).
      */
     fun cabecalhoAutorizacao(): String? {
-        val token = preferencias.getString(CHAVE_TOKEN, null) ?: return null
+        val token = preferencias.getString(CHAVE_TOKEN, null) ?: return null  // sem token = sem sessão
         return "Bearer $token"
     }
 }

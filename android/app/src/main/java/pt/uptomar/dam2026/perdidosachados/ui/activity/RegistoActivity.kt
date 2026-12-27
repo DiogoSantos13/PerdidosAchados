@@ -28,8 +28,8 @@ class RegistoActivity : AppCompatActivity() {
 
     /** Tamanhos mínimos validados no formulário de registo (iguais aos da API). */
     companion object {
-        private const val NOME_MINIMO = 3
-        private const val PASSWORD_MINIMO = 6
+        private const val NOME_MINIMO = 3  // mínimo de caracteres do nome
+        private const val PASSWORD_MINIMO = 6  // mínimo de caracteres da palavra-passe
     }
 
     /** Acesso às views do layout activity_registo (View Binding). */
@@ -53,7 +53,7 @@ class RegistoActivity : AppCompatActivity() {
 
     /** Valida todos os campos, assinalando os erros junto de cada um. */
     private fun validar(nome: String, email: String, password: String, confirmar: String): Boolean {
-        var valido = true
+        var valido = true  // passa a false ao primeiro campo inválido
 
         if (nome.length < NOME_MINIMO) {
             binding.campoNome.error = getString(R.string.erro_nome_curto, NOME_MINIMO)
@@ -91,14 +91,14 @@ class RegistoActivity : AppCompatActivity() {
 
     /** Envia os dados da nova conta à API. */
     private fun criarConta() {
-        val nome = binding.editNome.text.toString().trim()
-        val email = binding.editEmail.text.toString().trim()
-        val password = binding.editPassword.text.toString()
-        val confirmar = binding.editConfirmar.text.toString()
+        val nome = binding.editNome.text.toString().trim()  // nome sem espaços nas pontas
+        val email = binding.editEmail.text.toString().trim()  // e-mail sem espaços nas pontas
+        val password = binding.editPassword.text.toString()  // palavra-passe
+        val confirmar = binding.editConfirmar.text.toString()  // confirmação (tem de ser igual)
         if (!validar(nome, email, password, confirmar)) return
 
         mostrarProgresso(true)
-        val pedido = RetrofitInitializer().apiService()
+        val pedido = RetrofitInitializer().apiService()  // pedido POST de registo à API
             .registar(RegistoRequest(nome, email, password))
         pedido.enqueue(object : Callback<AuthResponse> {
             /** Resposta da API: conta criada e sessão iniciada, ou mensagem de erro (ex.: email já registado). */

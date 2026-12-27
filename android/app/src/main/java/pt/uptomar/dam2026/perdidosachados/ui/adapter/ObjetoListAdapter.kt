@@ -22,8 +22,8 @@ import pt.uptomar.dam2026.perdidosachados.util.distanciaEmMetros
  * @param aoClicar função chamada quando o utilizador toca num objeto
  */
 class ObjetoListAdapter(
-    private val context: Context,
-    private val aoClicar: (Objeto) -> Unit
+    private val context: Context,  // contexto para criar as views
+    private val aoClicar: (Objeto) -> Unit  // o que fazer ao tocar num objeto
 ) : RecyclerView.Adapter<ObjetoListAdapter.ViewHolder>() {
 
     /** Objetos mostrados atualmente na lista (já ordenados/filtrados). */

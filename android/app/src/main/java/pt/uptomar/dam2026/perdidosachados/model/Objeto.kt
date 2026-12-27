@@ -27,10 +27,10 @@ data class Objeto(
 ) {
     /** Valores possíveis dos campos "tipo" e "estado" (iguais aos aceites pela API). */
     companion object {
-        const val TIPO_PERDIDO = "perdido"
-        const val TIPO_ACHADO = "achado"
-        const val ESTADO_ATIVO = "ativo"
-        const val ESTADO_RESOLVIDO = "resolvido"
+        const val TIPO_PERDIDO = "perdido"  // objeto que alguém perdeu
+        const val TIPO_ACHADO = "achado"  // objeto que alguém encontrou
+        const val ESTADO_ATIVO = "ativo"  // ainda à procura do dono/objeto
+        const val ESTADO_RESOLVIDO = "resolvido"  // já foi devolvido / encontrado
     }
 
     /** Indica se o objeto tem coordenadas GPS associadas. */

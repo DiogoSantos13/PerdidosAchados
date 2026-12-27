@@ -11,7 +11,7 @@ import androidx.core.view.WindowInsetsCompat
  */
 fun aplicarMargensDoSistema(view: View) {
     ViewCompat.setOnApplyWindowInsetsListener(view) { v, insets ->
-        val margens = insets.getInsets(
+        val margens = insets.getInsets(  // espaço ocupado pelas barras do sistema
             WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime()
         )
         v.setPadding(margens.left, margens.top, margens.right, margens.bottom)

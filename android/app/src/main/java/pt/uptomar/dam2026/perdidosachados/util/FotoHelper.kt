@@ -29,9 +29,9 @@ object FotoHelper {
      * entregue à app da câmara. A pasta "fotos" está declarada em res/xml/file_paths.xml.
      */
     fun criarUriParaFoto(context: Context): Uri {
-        val pasta = File(context.cacheDir, "fotos")
+        val pasta = File(context.cacheDir, "fotos")  // pasta fotos dentro da Cache
         pasta.mkdirs()
-        val ficheiro = File(pasta, "captura_" + System.currentTimeMillis() + ".jpg")
+        val ficheiro = File(pasta, "captura_" + System.currentTimeMillis() + ".jpg")  // nome único (data em milissegundos)
         return FileProvider.getUriForFile(context, context.packageName + ".fileprovider", ficheiro)
     }
 
@@ -110,7 +110,7 @@ object FotoHelper {
 
     /** Comprime a imagem em JPEG e converte-a em texto Base64, para seguir no JSON. */
     fun paraBase64(bitmap: Bitmap): String {
-        val saida = ByteArrayOutputStream()
+        val saida = ByteArrayOutputStream()  // bytes do JPEG comprimido
         bitmap.compress(Bitmap.CompressFormat.JPEG, QUALIDADE_JPEG, saida)
         return Base64.encodeToString(saida.toByteArray(), Base64.NO_WRAP)
     }

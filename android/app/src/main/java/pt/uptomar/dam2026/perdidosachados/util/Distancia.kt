@@ -9,9 +9,9 @@ import pt.uptomar.dam2026.perdidosachados.model.Objeto
  * Devolve null se o objeto não tiver coordenadas.
  */
 fun distanciaEmMetros(origem: Location, objeto: Objeto): Float? {
-    val latitude = objeto.latitude ?: return null
-    val longitude = objeto.longitude ?: return null
-    val resultado = FloatArray(1)
+    val latitude = objeto.latitude ?: return null  // sem coordenadas não há distância
+    val longitude = objeto.longitude ?: return null  // sem coordenadas não há distância
+    val resultado = FloatArray(1)  // o Android escreve aqui o resultado
     Location.distanceBetween(origem.latitude, origem.longitude, latitude, longitude, resultado)
     return resultado[0]
 }

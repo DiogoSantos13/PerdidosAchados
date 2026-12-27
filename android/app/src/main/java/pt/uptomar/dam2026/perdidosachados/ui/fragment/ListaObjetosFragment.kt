@@ -43,7 +43,7 @@ class ListaObjetosFragment : Fragment() {
 
     /** Chave do argumento e atraso da pesquisa; o método novaInstancia cria o fragmento. */
     companion object {
-        private const val ARG_APENAS_MEUS = "apenasMeus"
+        private const val ARG_APENAS_MEUS = "apenasMeus"  // nome do argumento que diz se é o separador Os meus
 
         /** Tempo de espera, depois de o utilizador parar de escrever, até pesquisar. */
         private const val ATRASO_PESQUISA = 500L
@@ -105,7 +105,7 @@ class ListaObjetosFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        val binding = FragmentListaObjetosBinding.inflate(inflater, container, false)
+        val binding = FragmentListaObjetosBinding.inflate(inflater, container, false)  // cria as views a partir do layout
         _binding = binding
         return binding.root
     }
@@ -113,7 +113,7 @@ class ListaObjetosFragment : Fragment() {
     /** Configura a lista, os filtros, a pesquisa e o botão "Tentar novamente". */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val binding = _binding ?: return
+        val binding = _binding ?: return  // sai se a view já não existir
 
         apenasMeus = arguments?.getBoolean(ARG_APENAS_MEUS) ?: false
         sessao = SessionManager(requireContext())
@@ -179,7 +179,7 @@ class ListaObjetosFragment : Fragment() {
 
     /** Tipo escolhido nos filtros ("perdido", "achado" ou null para todos). */
     private fun tipoSelecionado(): String? {
-        val binding = _binding ?: return null
+        val binding = _binding ?: return null  // sai se a view já não existir
         return when (binding.chipsTipo.checkedChipId) {
             R.id.chip_perdidos -> Objeto.TIPO_PERDIDO
             R.id.chip_achados -> Objeto.TIPO_ACHADO
@@ -189,13 +189,13 @@ class ListaObjetosFragment : Fragment() {
 
     /** Texto escrito na caixa de pesquisa (null se estiver vazia). */
     private fun textoPesquisa(): String? {
-        val texto = _binding?.editPesquisa?.text?.toString()?.trim()
+        val texto = _binding?.editPesquisa?.text?.toString()?.trim()  // texto da pesquisa sem espaços nas pontas
         return if (texto.isNullOrEmpty()) null else texto
     }
 
     /** Pede à API a lista de objetos, de acordo com os filtros escolhidos. */
     private fun carregarObjetos() {
-        val binding = _binding ?: return
+        val binding = _binding ?: return  // sai se a view já não existir
 
         // "Os meus" exige sessão iniciada
         if (apenasMeus && !sessao.temSessao()) {
@@ -211,11 +211,11 @@ class ListaObjetosFragment : Fragment() {
         // se ainda houver um pedido anterior a decorrer, deixa de interessar
         pedidoEmCurso?.cancel()
 
-        val api = RetrofitInitializer().apiService()
-        val token = sessao.cabecalhoAutorizacao()
-        val tipo = tipoSelecionado()
-        val pesquisa = textoPesquisa()
-        val pedido = if (apenasMeus) {
+        val api = RetrofitInitializer().apiService()  // serviço Retrofit
+        val token = sessao.cabecalhoAutorizacao()  // "Bearer <token>" (ou null sem sessão)
+        val tipo = tipoSelecionado()  // filtro: perdido, achado ou todos
+        val pesquisa = textoPesquisa()  // texto da pesquisa (ou null)
+        val pedido = if (apenasMeus) {  // Os meus usa outro endpoint
             api.listarMeusObjetos(token)
         } else {
             api.listarObjetos(tipo, pesquisa, token)
@@ -291,10 +291,10 @@ class ListaObjetosFragment : Fragment() {
 
     /** Mostra os objetos na lista, ordenados por proximidade se isso estiver ativo. */
     private fun mostrarObjetos() {
-        val binding = _binding ?: return
-        val localizacao = minhaLocalizacao
+        val binding = _binding ?: return  // sai se a view já não existir
+        val localizacao = minhaLocalizacao  // posição do utilizador (para Perto de mim)
 
-        var lista = objetos
+        var lista = objetos  // lista que vai ser mostrada (pode ser reordenada)
         // REQUISITO (hardware: GPS): "Perto de mim" ordena a lista pela distância ao utilizador
         if (binding.chipPerto.isChecked && localizacao != null) {
             // os objetos sem coordenadas ficam no fim da lista
@@ -314,7 +314,7 @@ class ListaObjetosFragment : Fragment() {
 
     /** Mostra uma mensagem no centro do ecrã, com ou sem o botão "Tentar novamente". */
     private fun mostrarZonaVazia(mensagem: String, comBotaoTentar: Boolean) {
-        val binding = _binding ?: return
+        val binding = _binding ?: return  // sai se a view já não existir
         binding.progresso.visibility = View.GONE
         binding.textoVazio.text = mensagem
         binding.botaoTentar.visibility = if (comBotaoTentar) View.VISIBLE else View.GONE
@@ -323,13 +323,13 @@ class ListaObjetosFragment : Fragment() {
 
     /** Mostra uma mensagem curta (Toast), se o fragmento ainda estiver ligado à atividade. */
     private fun mostrarMensagem(mensagem: String) {
-        val contexto = context ?: return
+        val contexto = context ?: return  // sai se o fragmento já não estiver no ecrã
         Toast.makeText(contexto, mensagem, Toast.LENGTH_LONG).show()
     }
 
     /** Abre o ecrã de detalhe; o objeto segue no Intent em formato JSON. */
     private fun abrirDetalhe(objeto: Objeto) {
-        val intent = Intent(requireContext(), DetalheObjetoActivity::class.java)
+        val intent = Intent(requireContext(), DetalheObjetoActivity::class.java)  // abre o detalhe do objeto tocado
         intent.putExtra(DetalheObjetoActivity.EXTRA_OBJETO, Gson().toJson(objeto))
         startActivity(intent)
     }
@@ -365,7 +365,7 @@ class ListaObjetosFragment : Fragment() {
 
     /** Recebe a posição obtida (ou null, se não foi possível obtê-la). */
     private fun aoObterLocalizacao(localizacao: Location?) {
-        val binding = _binding ?: return
+        val binding = _binding ?: return  // sai se a view já não existir
         if (localizacao == null) {
             binding.chipPerto.isChecked = false
             mostrarMensagem(getString(R.string.gps_falhou))

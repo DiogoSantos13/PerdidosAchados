@@ -9,6 +9,7 @@
     android:orientation="vertical"
     tools:context=".ui.activity.RegistoActivity">
 
+    <!-- Barra de cima com o título e a seta para voltar -->
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
@@ -27,6 +28,7 @@
             android:orientation="vertical"
             android:padding="24dp">
 
+            <!-- Nome (mínimo 3 caracteres) -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/campo_nome"
                 android:layout_width="match_parent"
@@ -43,6 +45,7 @@
                     android:maxLength="60" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <!-- E-mail (formato validado na app e na API) -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/campo_email"
                 android:layout_width="match_parent"
@@ -57,6 +60,7 @@
                     android:inputType="textEmailAddress" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <!-- Palavra-passe (mínimo 6 caracteres) -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/campo_password"
                 android:layout_width="match_parent"
@@ -73,6 +77,7 @@
                     android:inputType="textPassword" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <!-- Repetir a palavra-passe (tem de ser igual) -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/campo_confirmar"
                 android:layout_width="match_parent"
@@ -88,6 +93,7 @@
                     android:inputType="textPassword" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <!-- Envia o registo à API -->
             <Button
                 android:id="@+id/botao_registar"
                 android:layout_width="match_parent"
@@ -95,6 +101,7 @@
                 android:layout_marginTop="24dp"
                 android:text="@string/criar_conta" />
 
+            <!-- Indicador de "a carregar", visível só durante o pedido -->
             <ProgressBar
                 android:id="@+id/progresso"
                 android:layout_width="wrap_content"

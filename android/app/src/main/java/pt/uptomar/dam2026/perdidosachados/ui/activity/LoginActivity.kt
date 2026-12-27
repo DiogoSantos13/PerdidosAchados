@@ -54,7 +54,7 @@ class LoginActivity : AppCompatActivity() {
 
     /** Valida os campos. Mostra o erro junto do campo errado e devolve false se algo falhar. */
     private fun validar(email: String, password: String): Boolean {
-        var valido = true
+        var valido = true  // passa a false ao primeiro campo inválido
 
         if (email.isEmpty()) {
             binding.campoEmail.error = getString(R.string.erro_campo_obrigatorio)
@@ -78,12 +78,12 @@ class LoginActivity : AppCompatActivity() {
 
     /** Envia as credenciais à API. */
     private fun iniciarSessao() {
-        val email = binding.editEmail.text.toString().trim()
-        val password = binding.editPassword.text.toString()
+        val email = binding.editEmail.text.toString().trim()  // e-mail sem espaços nas pontas
+        val password = binding.editPassword.text.toString()  // palavra-passe tal como foi escrita
         if (!validar(email, password)) return
 
         mostrarProgresso(true)
-        val pedido = RetrofitInitializer().apiService().login(LoginRequest(email, password))
+        val pedido = RetrofitInitializer().apiService().login(LoginRequest(email, password))  // pedido POST de login à API
         pedido.enqueue(object : Callback<AuthResponse> {
             /** Resposta da API: guarda a sessão e fecha o ecrã, ou mostra o erro (ex.: credenciais erradas). */
             override fun onResponse(call: Call<AuthResponse>, response: Response<AuthResponse>) {
