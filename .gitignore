@@ -1,3 +1,10 @@
 .DS_Store
 # Configurações locais do Android Studio
 android/.idea/
+
+# Chaves de assinatura da Google Play e segredos: nunca vão para o GitHub
+*.jks
+*.keystore
+keystore.properties
+*.pem
+.env
